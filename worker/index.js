@@ -1,6 +1,7 @@
 // ClearView Optics on Cloudflare Workers.
 // Static files in /public are served by Workers Static Assets; this Worker only runs for
-// /api/* and the admin page (see "run_worker_first" in wrangler.jsonc).
+// /api/* (see "run_worker_first" in wrangler.jsonc). The admin page asks for the password itself
+// and sends it with each /api/enquiries request.
 //
 // Bindings: DB (D1 database "clearview-enquiries"), ASSETS (static files)
 // Secret:   ADMIN_PASSWORD, set with `npx wrangler secret put ADMIN_PASSWORD`
@@ -18,44 +19,43 @@ const json = (status, payload) =>
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY_HEADERS },
   });
 
-/* ---------------- admin authentication (HTTP Basic) ---------------- */
+/* ---------------- admin authentication ---------------- */
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function sha256(text) {
   return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
 }
 
-// Any username is accepted; the password must match the ADMIN_PASSWORD secret.
-async function isAdmin(request, env) {
+const adminPassword = env => (typeof env.ADMIN_PASSWORD === 'string' ? env.ADMIN_PASSWORD.trim() : '');
+
+// The admin page sends "Authorization: Bearer <url-encoded password>".
+// "Basic" (any username) also works, e.g. for curl.
+function passwordFrom(request) {
   const header = request.headers.get('Authorization') || '';
-  if (!header.startsWith('Basic ')) return false;
-  let decoded;
   try {
-    decoded = atob(header.slice(6));
+    if (header.startsWith('Bearer ')) return decodeURIComponent(header.slice(7));
+    if (header.startsWith('Basic ')) {
+      const decoded = atob(header.slice(6));
+      return decoded.slice(decoded.indexOf(':') + 1);
+    }
   } catch {
-    return false;
+    // malformed header: treated as no password
   }
-  const password = decoded.slice(decoded.indexOf(':') + 1);
-  const [given, expected] = await Promise.all([sha256(password), sha256(env.ADMIN_PASSWORD)]);
-  return crypto.subtle.timingSafeEqual(given, expected);
+  return null;
 }
 
+// Returns null when the request carries the admin password, otherwise the error response.
 async function requireAdmin(request, env) {
-  if (!env.ADMIN_PASSWORD) {
-    return new Response('Admin password is not set. Run: npx wrangler secret put ADMIN_PASSWORD', {
-      status: 503,
-      headers: { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS },
-    });
+  const expected = adminPassword(env);
+  if (!expected) return json(503, { error: 'not-configured' });
+  const given = passwordFrom(request);
+  if (given !== null) {
+    const [a, b] = await Promise.all([sha256(given.trim()), sha256(expected)]);
+    if (crypto.subtle.timingSafeEqual(a, b)) return null;
+    await sleep(600); // slow down password guessing
   }
-  if (await isAdmin(request, env)) return null;
-  return new Response('Login required', {
-    status: 401,
-    headers: {
-      'WWW-Authenticate': 'Basic realm="ClearView Optics admin", charset="UTF-8"',
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'no-store',
-      ...SECURITY_HEADERS,
-    },
-  });
+  return json(401, { error: 'wrong-password' });
 }
 
 /* ---------------- API ---------------- */
@@ -125,15 +125,6 @@ export default {
       }
 
       if (pathname.startsWith('/api/')) return json(404, { error: 'Not found' });
-
-      if (pathname === '/admin' || pathname === '/admin.html') {
-        const denied = await requireAdmin(request, env);
-        if (denied) return denied;
-        const page = await env.ASSETS.fetch(new Request(new URL('/admin', request.url), request));
-        const res = new Response(page.body, page);
-        res.headers.set('Cache-Control', 'no-store');
-        return res;
-      }
 
       return env.ASSETS.fetch(request);
     } catch (err) {

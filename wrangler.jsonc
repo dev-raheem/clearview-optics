@@ -6,13 +6,13 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
 
-  // The website's static files. The Worker runs first only for the API and the admin page.
+  // The website's static files. The Worker runs first only for the API.
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/admin", "/admin.html"]
+    "run_worker_first": ["/api/*"]
   },
 
   // Partnership enquiries from the contact form.

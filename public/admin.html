@@ -5,19 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Enquiries — ClearView Optics</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
   <style>
     body { background: var(--bg); }
+    [hidden] { display: none !important; }
     .admin-top { background: radial-gradient(120% 120% at 50% -20%, #2c3d94, var(--navy-900) 60%, var(--navy-950)); padding: 26px 0 90px; }
-    .admin-top .container { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .admin-top .container { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .admin-top .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .admin-top h1 { color: #fff; font-size: 1.6rem; margin-top: 46px; }
     .admin-top p { color: #b8c4e6; }
     .admin-wrap { margin-top: -60px; padding-bottom: 80px; }
-    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 22px; }
+    .loading { text-align: center; color: var(--muted); padding: 40px 0; }
+
+    /* login */
+    .login { display: grid; place-items: center; }
+    .login__card { width: min(440px, 100%); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 36px 32px; }
+    .login__card h2 { font-size: 1.45rem; margin: 18px 0 6px; }
+    .login__card > p { color: var(--muted); margin-bottom: 22px; }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 3.2em; }
+    .pw-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+    .pw-toggle:hover { color: var(--blue-500); background: var(--blue-50); }
+    .remember { display: flex; align-items: center; gap: 10px; margin: 16px 0 6px; font-size: .92rem; color: var(--text); cursor: pointer; }
+    .remember input { width: 18px; height: 18px; accent-color: var(--blue-500); }
+    .login__card .login__error { min-height: 1.4em; margin: 10px 0 14px; color: var(--danger); font-size: .9rem; font-weight: 500; }
+    .login__error code { background: #fdeeee; padding: .1em .4em; border-radius: 6px; font-size: .85em; word-break: break-all; }
+
+    /* dashboard */
+    .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 22px; }
     .kpi { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-sm); }
     .kpi small { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
     .kpi div { font-family: var(--font-head); font-weight: 800; font-size: 2rem; color: var(--navy-800); }
@@ -27,7 +46,7 @@
     .actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn--outline { border-color: var(--line); background: #fff; color: var(--ink); }
     .btn--outline:hover { border-color: var(--blue-400); color: var(--blue-500); }
-    .btn--outline:hover .ic { transform: none; }
+    .btn .ic, .btn:hover .ic { transform: none; }
     .search { padding: .6em 1em; border: 1.5px solid var(--line); border-radius: 999px; min-width: 240px; outline: none; background: var(--bg); }
     .search:focus { border-color: var(--blue-400); background: #fff; }
     .table-wrap { overflow-x: auto; }
@@ -41,7 +60,11 @@
     .tag { display: inline-block; padding: .3em .7em; border-radius: 999px; background: var(--blue-100); color: var(--navy-700); font-weight: 600; font-size: .78rem; white-space: nowrap; }
     .empty { padding: 60px 24px; text-align: center; color: var(--muted); }
     .empty .icon-box { margin: 0 auto 14px; }
-    @media (max-width: 720px) { .kpis { grid-template-columns: 1fr; } .search { min-width: 0; width: 100%; } }
+    @media (max-width: 720px) {
+      .kpis { grid-template-columns: minmax(0, 1fr); }
+      .search { min-width: 0; width: 100%; }
+      .login__card { padding: 28px 20px; }
+    }
   </style>
 </head>
 <body>
@@ -62,6 +85,10 @@
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
     <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
   </svg>
 
   <header class="admin-top">
@@ -70,7 +97,10 @@
         <svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg>
         <span class="brand__text"><span class="brand__name">ClearView</span><span class="brand__sub">OPTICS</span></span>
       </a>
-      <a href="/" class="btn btn--ghost btn--sm"><svg class="ic"><use href="#i-arrow"/></svg>Back to website</a>
+      <div class="top-actions">
+        <button class="btn btn--ghost btn--sm" id="logout" hidden><svg class="ic"><use href="#i-logout"/></svg>Log out</button>
+        <a href="/" class="btn btn--ghost btn--sm"><svg class="ic"><use href="#i-arrow"/></svg>Website</a>
+      </div>
     </div>
     <div class="container" style="display:block">
       <h1>Partnership enquiries</h1>
@@ -79,42 +109,65 @@
   </header>
 
   <main class="container admin-wrap">
-    <div class="kpis">
-      <div class="kpi"><small>Total enquiries</small><div id="kTotal">0</div></div>
-      <div class="kpi"><small>This month</small><div id="kMonth">0</div></div>
-      <div class="kpi"><small>Premium model interest</small><div id="kPremium">0</div></div>
-    </div>
+    <p class="loading" id="loading">Loading…</p>
 
-    <section class="panel">
-      <div class="panel__head">
-        <h2>All enquiries</h2>
-        <div class="actions">
-          <input class="search" id="search" type="search" placeholder="Search hospital, name, city…" aria-label="Search enquiries">
-          <button class="btn btn--outline btn--sm" id="refresh"><svg class="ic"><use href="#i-refresh"/></svg>Refresh</button>
-          <button class="btn btn--primary btn--sm" id="export"><svg class="ic"><use href="#i-download"/></svg>Export CSV</button>
+    <!-- Login (live site) -->
+    <section class="login" id="login" hidden>
+      <form class="login__card" id="loginForm" novalidate>
+        <span class="icon-box"><svg class="ic"><use href="#i-lock"/></svg></span>
+        <h2>Admin login</h2>
+        <p>Enter the admin password to see hospital enquiries.</p>
+        <div class="field">
+          <label for="pw">Password</label>
+          <div class="pw-wrap">
+            <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password"><svg class="ic"><use href="#i-eye"/></svg></button>
+          </div>
         </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Received</th><th>Hospital</th><th>Contact</th><th>City</th><th>Preferred setup</th><th>Message</th></tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-      <div class="empty" id="empty" hidden>
-        <span class="icon-box icon-box--light"><svg class="ic"><use href="#i-inbox"/></svg></span>
-        <p id="emptyText">No enquiries yet. They will appear here as soon as a hospital submits the form.</p>
-      </div>
+        <label class="remember"><input type="checkbox" id="remember"> Keep me logged in on this device</label>
+        <p class="login__error" id="loginError" role="alert"></p>
+        <button class="btn btn--primary btn--block" type="submit" id="loginBtn">Open dashboard</button>
+      </form>
     </section>
+
+    <!-- Dashboard -->
+    <div id="dashboard" hidden>
+      <div class="kpis">
+        <div class="kpi"><small>Total enquiries</small><div id="kTotal">0</div></div>
+        <div class="kpi"><small>This month</small><div id="kMonth">0</div></div>
+        <div class="kpi"><small>Premium model interest</small><div id="kPremium">0</div></div>
+      </div>
+
+      <section class="panel">
+        <div class="panel__head">
+          <h2>All enquiries</h2>
+          <div class="actions">
+            <input class="search" id="search" type="search" placeholder="Search hospital, name, city…" aria-label="Search enquiries">
+            <button class="btn btn--outline btn--sm" id="refresh"><svg class="ic"><use href="#i-refresh"/></svg>Refresh</button>
+            <button class="btn btn--primary btn--sm" id="export"><svg class="ic"><use href="#i-download"/></svg>Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Received</th><th>Hospital</th><th>Contact</th><th>City</th><th>Preferred setup</th><th>Message</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="empty" hidden>
+          <span class="icon-box icon-box--light"><svg class="ic"><use href="#i-inbox"/></svg></span>
+          <p id="emptyText">No enquiries yet. They will appear here as soon as a hospital submits the form.</p>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script>
   (() => {
-    const rows = document.getElementById('rows');
-    const empty = document.getElementById('empty');
-    const emptyText = document.getElementById('emptyText');
-    const search = document.getElementById('search');
+    const $ = id => document.getElementById(id);
+    const STORE_KEY = 'clearview-admin';
+    let password = sessionStorage.getItem(STORE_KEY) || localStorage.getItem(STORE_KEY) || '';
     let all = [];
 
     const el = (tag, props = {}, children = []) => {
@@ -124,10 +177,65 @@
     };
     const fmtDate = iso => new Date(iso).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
+    /* ---------- screens ---------- */
+    function show(screen) {
+      $('loading').hidden = screen !== 'loading';
+      $('login').hidden = screen !== 'login';
+      $('dashboard').hidden = screen !== 'dashboard';
+      $('logout').hidden = !(screen === 'dashboard' && password);
+    }
+
+    function showLogin(message = '', isHtml = false) {
+      show('login');
+      if (isHtml) $('loginError').innerHTML = message; else $('loginError').textContent = message;
+      $('pw').value = '';
+      $('pw').focus();
+    }
+
+    function forget() {
+      password = '';
+      sessionStorage.removeItem(STORE_KEY);
+      localStorage.removeItem(STORE_KEY);
+    }
+
+    /* ---------- data ---------- */
+    async function load(fromLogin = false) {
+      let res, body;
+      try {
+        res = await fetch('/api/enquiries', {
+          cache: 'no-store',
+          headers: password ? { Authorization: 'Bearer ' + encodeURIComponent(password) } : {},
+        });
+        body = await res.json().catch(() => ({}));
+      } catch {
+        return showLogin('Could not reach the server. Please check your internet connection.');
+      }
+
+      if (res.ok) {
+        all = body.enquiries || [];
+        const now = new Date();
+        $('kTotal').textContent = all.length;
+        $('kMonth').textContent = all.filter(e => { const d = new Date(e.createdAt); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); }).length;
+        $('kPremium').textContent = all.filter(e => (e.model || '').startsWith('Premium')).length;
+        render();
+        return show('dashboard');
+      }
+      if (res.status === 401) {
+        forget();
+        return showLogin(fromLogin ? 'Wrong password. Please try again.' : '');
+      }
+      if (res.status === 503) {
+        forget();
+        return showLogin('The admin password has not been set on the server yet. Set it with <code>npx wrangler secret put ADMIN_PASSWORD</code> and try again.', true);
+      }
+      if (res.status === 403) return showLogin('This page opens only on the computer that runs the website.');
+      showLogin('Something went wrong (' + res.status + '). Please try again.');
+    }
+
     function render() {
-      const q = search.value.trim().toLowerCase();
+      const q = $('search').value.trim().toLowerCase();
       const list = q ? all.filter(e => [e.hospital, e.name, e.city, e.phone, e.email, e.message].join(' ').toLowerCase().includes(q)) : all;
-      rows.replaceChildren(...list.map(e => {
+      $('rows').replaceChildren(...list.map(e => {
         const contact = [el('strong', { textContent: e.name }), el('a', { href: 'tel:' + e.phone.replace(/[^\d+]/g, ''), textContent: e.phone })];
         if (e.email) contact.push(el('br'), el('a', { href: 'mailto:' + e.email, textContent: e.email }));
         return el('tr', {}, [
@@ -139,26 +247,8 @@
           el('td', {}, [el('div', { className: 'msg', textContent: e.message || '—' })]),
         ]);
       }));
-      empty.hidden = list.length > 0;
-      if (!list.length) emptyText.textContent = all.length ? 'No enquiries match your search.' : 'No enquiries yet. They will appear here as soon as a hospital submits the form.';
-    }
-
-    async function load() {
-      try {
-        const res = await fetch('/api/enquiries', { cache: 'no-store' });
-        const json = await res.json();
-        if (!res.ok) throw new Error(json.error || 'Failed to load');
-        all = json.enquiries;
-        const now = new Date();
-        document.getElementById('kTotal').textContent = all.length;
-        document.getElementById('kMonth').textContent = all.filter(e => { const d = new Date(e.createdAt); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); }).length;
-        document.getElementById('kPremium').textContent = all.filter(e => e.model.startsWith('Premium')).length;
-        render();
-      } catch (err) {
-        all = [];
-        render();
-        emptyText.textContent = 'Could not load enquiries: ' + err.message;
-      }
+      $('empty').hidden = list.length > 0;
+      if (!list.length) $('emptyText').textContent = all.length ? 'No enquiries match your search.' : 'No enquiries yet. They will appear here as soon as a hospital submits the form.';
     }
 
     function exportCsv() {
@@ -172,9 +262,32 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    search.addEventListener('input', render);
-    document.getElementById('refresh').addEventListener('click', load);
-    document.getElementById('export').addEventListener('click', exportCsv);
+    /* ---------- events ---------- */
+    $('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const value = $('pw').value.trim();
+      if (!value) { $('loginError').textContent = 'Please enter the password.'; return; }
+      password = value;
+      (($('remember').checked) ? localStorage : sessionStorage).setItem(STORE_KEY, password);
+      $('loginBtn').disabled = true;
+      $('loginBtn').textContent = 'Checking…';
+      await load(true);
+      $('loginBtn').disabled = false;
+      $('loginBtn').textContent = 'Open dashboard';
+    });
+
+    $('pwToggle').addEventListener('click', () => {
+      const showing = $('pw').type === 'text';
+      $('pw').type = showing ? 'password' : 'text';
+      $('pwToggle').setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      $('pwToggle').querySelector('use').setAttribute('href', showing ? '#i-eye' : '#i-eye-off');
+    });
+
+    $('logout').addEventListener('click', () => { forget(); all = []; $('search').value = ''; render(); showLogin('You have been logged out.'); });
+    $('search').addEventListener('input', render);
+    $('refresh').addEventListener('click', () => load());
+    $('export').addEventListener('click', exportCsv);
+
     load();
   })();
   </script>

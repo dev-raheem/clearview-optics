@@ -35,7 +35,7 @@ The live site runs on Cloudflare Workers:
 npm run deploy        # applies database migrations, then deploys
 ```
 
-- **Admin page:** `/admin` on the live site asks for a password. Any username works; the password is the `ADMIN_PASSWORD` secret. To change it, run `npx wrangler secret put ADMIN_PASSWORD`.
+- **Admin page:** `/admin` on the live site shows a login box. The password is the `ADMIN_PASSWORD` secret. To set or change it, run `npx wrangler secret put ADMIN_PASSWORD`, type the password and press Enter. You can also change it in the Cloudflare dashboard: Workers & Pages → clearview-optics → Settings → Variables and Secrets.
 - **Test the Cloudflare version locally:** put `ADMIN_PASSWORD=something` in a `.dev.vars` file, then run `npm run cf:dev`.
 
 ## Project layout
@@ -49,7 +49,7 @@ public/404.html        Page-not-found page
 public/assets/         Logo mark, favicon, display illustrations (SVG)
 lib/enquiry.js         Form validation, shared by both servers
 server.js              Local Node server (JSON file storage)
-worker/index.js        Cloudflare Worker (D1 storage, password-protected admin)
+worker/index.js        Cloudflare Worker (D1 storage, password-checked enquiries API)
 migrations/            D1 database schema
 wrangler.jsonc         Cloudflare configuration
 ```
