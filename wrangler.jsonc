@@ -1,0 +1,29 @@
+// Cloudflare Workers config for the ClearView Optics website.
+// Deploy with: npm run deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clearview-optics",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // The website's static files. The Worker runs first only for the API and the admin page.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/admin", "/admin.html"]
+  },
+
+  // Partnership enquiries from the contact form.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "clearview-enquiries",
+      "database_id": "1b2a66c3-5b40-437c-8198-5f34538128df",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "observability": { "enabled": true }
+}

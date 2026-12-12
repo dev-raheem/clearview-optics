@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="ClearView Optics premium display wall">
+<defs>
+  <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fcdf6"/></linearGradient>
+  <linearGradient id="sw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe6fb"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  <radialGradient id="iris" cx="0.42" cy="0.38" r="0.7"><stop offset="0" stop-color="#d4ecff"/><stop offset="0.45" stop-color="#5aa9ec"/><stop offset="1" stop-color="#1d4f9c"/></radialGradient>
+  <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f6"/><stop offset="1" stop-color="#dde3ec"/></linearGradient>
+  <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3d9e3"/><stop offset="1" stop-color="#e9edf3"/></linearGradient>
+  <linearGradient id="woodG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0bf95"/><stop offset="1" stop-color="#c39a69"/></linearGradient>
+  <linearGradient id="navyBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22306f"/><stop offset="1" stop-color="#111a48"/></linearGradient>
+  <linearGradient id="signG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22306f"/><stop offset="1" stop-color="#121a4a"/></linearGradient>
+  <radialGradient id="signGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="backG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf7ec"/><stop offset="1" stop-color="#ecd7b8"/></linearGradient>
+  <linearGradient id="coneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d6" stop-opacity=".75"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="ledG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6de" stop-opacity=".9"/><stop offset="1" stop-color="#fff6de" stop-opacity="0"/></linearGradient>
+  <linearGradient id="cabG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3246"/><stop offset="1" stop-color="#1b2131"/></linearGradient>
+  <linearGradient id="screenG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3a86"/><stop offset="1" stop-color="#121a4a"/></linearGradient>
+  <radialGradient id="mirrorG" cx="0.35" cy="0.35" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8c4d4"/></radialGradient>
+  
+  <g id="markG">
+    <path d="M4 36 C 28 6, 92 2, 120 28 C 94 16, 40 16, 12 40 Z" fill="url(#sw)"/>
+    <path d="M10 38 C 36 62, 90 62, 116 36 C 90 52, 38 52, 10 38 Z" fill="url(#sw2)"/>
+    <circle cx="62" cy="35" r="15.5" fill="url(#iris)" stroke="#eaf4ff" stroke-width="2.2"/>
+    <circle cx="62" cy="35" r="6.6" fill="#0b1640"/>
+    <circle cx="66.6" cy="30.4" r="2.6" fill="#ffffff"/>
+  </g>
+  <symbol id="logo" viewBox="0 0 352 110">
+    <use href="#markG" transform="translate(0,22) scale(0.8)"/>
+    <text x="108" y="62" font-family="Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="50" fill="#ffffff" textLength="240" lengthAdjust="spacingAndGlyphs">ClearView</text>
+    <line x1="112" y1="80" x2="160" y2="80" stroke="#8cc8f7" stroke-width="2.5"/>
+    <text x="168" y="87" font-family="Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="20" fill="#8cc8f7" textLength="120" lengthAdjust="spacingAndGlyphs">OPTICS</text>
+    <line x1="296" y1="80" x2="348" y2="80" stroke="#8cc8f7" stroke-width="2.5"/>
+    <text x="110" y="106" font-family="Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="500" font-size="16" fill="#d6e6fa" textLength="236" lengthAdjust="spacingAndGlyphs">Your Vision, Our Priority</text>
+  </symbol>
+  <symbol id="g" viewBox="0 0 44 16">
+    <g fill="#cfe6ff" opacity=".45">
+      <path d="M3.6 5h14l-.7 4.6c-.3 2-1.9 3.4-3.9 3.4H8.6c-2 0-3.6-1.4-3.9-3.3z"/>
+      <path d="M40.4 5h-14l.7 4.6c.3 2 1.9 3.4 3.9 3.4h4.3c2 0 3.6-1.4 3.9-3.3z"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 4h14.5c.8 0 1.3.6 1.2 1.4l-.6 4.2C17.8 12.2 15.8 14 13.2 14H8.4C5.9 14 3.9 12.3 3.5 9.9L2.7 5.2C2.6 4.5 2.9 4 3 4z"/>
+      <path d="M41 4H26.5c-.8 0-1.3.6-1.2 1.4l.6 4.2c.3 2.6 2.3 4.4 4.9 4.4h4.8c2.5 0 4.5-1.7 4.9-4.1l.8-4.7c.1-.7-.2-1.2-.3-1.2z"/>
+      <path d="M18.6 6c2.2-1.6 4.6-1.6 6.8 0"/>
+      <path d="M2.8 4.5 1 3.6M41.2 4.5 43 3.6"/>
+    </g>
+  </symbol>
+</defs>
+<rect width="640" height="480" fill="url(#wallG)"/>
+<rect y="440" width="640" height="40" fill="url(#floorG)"/>
+<ellipse cx="320" cy="442" rx="300" ry="8" fill="#000" opacity=".12"/>
+<rect x="36" y="24" width="568" height="418" rx="4" fill="#141a38"/>
+<rect x="36" y="24" width="568" height="104" rx="4" fill="url(#signG)"/>
+<ellipse cx="320" cy="76" rx="230" ry="52" fill="url(#signGlow)"/>
+<rect x="36" y="124" width="568" height="4" fill="#0c1130"/>
+<use href="#logo" x="170" y="30" width="300" height="94"/>
+<rect x="58" y="128" width="524" height="212" fill="url(#backG)"/>
+<rect x="58" y="128" width="524" height="9" fill="#e6dccb"/>
+
+    <path d="M123 136 L78 300 L182 300 L137 136 Z" fill="url(#coneG)"/>
+    <ellipse cx="130" cy="135" rx="9" ry="3" fill="#fffbe9"/>
+    <path d="M218 136 L173 300 L277 300 L232 136 Z" fill="url(#coneG)"/>
+    <ellipse cx="225" cy="135" rx="9" ry="3" fill="#fffbe9"/>
+    <path d="M313 136 L268 300 L372 300 L327 136 Z" fill="url(#coneG)"/>
+    <ellipse cx="320" cy="135" rx="9" ry="3" fill="#fffbe9"/>
+    <path d="M408 136 L363 300 L467 300 L422 136 Z" fill="url(#coneG)"/>
+    <ellipse cx="415" cy="135" rx="9" ry="3" fill="#fffbe9"/>
+    <path d="M503 136 L458 300 L562 300 L517 136 Z" fill="url(#coneG)"/>
+    <ellipse cx="510" cy="135" rx="9" ry="3" fill="#fffbe9"/>
+<rect x="58" y="128" width="14" height="212" fill="#000" opacity=".07"/>
+<rect x="568" y="128" width="14" height="212" fill="#000" opacity=".07"/>
+<use href="#g" x="84" y="161" width="38" height="14" color="#1b1f2b"/><use href="#g" x="127" y="161" width="38" height="14" color="#9a7a45"/><use href="#g" x="170" y="161" width="38" height="14" color="#2c2c2c"/><use href="#g" x="213" y="161" width="38" height="14" color="#6b3f22"/><use href="#g" x="256" y="161" width="38" height="14" color="#4a4f5c"/><use href="#g" x="299" y="161" width="38" height="14" color="#7c5a3a"/><use href="#g" x="342" y="161" width="38" height="14" color="#1f3d8a"/><use href="#g" x="385" y="161" width="38" height="14" color="#8a2f3a"/><use href="#g" x="428" y="161" width="38" height="14" color="#1b1f2b"/><use href="#g" x="471" y="161" width="38" height="14" color="#9a7a45"/><use href="#g" x="514" y="161" width="38" height="14" color="#2c2c2c"/><rect x="72" y="176" width="496" height="3" fill="#ffffff"/><rect x="72" y="179" width="496" height="2" fill="#b9c8d8" opacity=".7"/><rect x="72" y="181" width="496" height="7" fill="url(#ledG)"/><use href="#g" x="84" y="201" width="38" height="14" color="#8a2f3a"/><use href="#g" x="127" y="201" width="38" height="14" color="#1b1f2b"/><use href="#g" x="170" y="201" width="38" height="14" color="#9a7a45"/><use href="#g" x="213" y="201" width="38" height="14" color="#2c2c2c"/><use href="#g" x="256" y="201" width="38" height="14" color="#6b3f22"/><use href="#g" x="299" y="201" width="38" height="14" color="#4a4f5c"/><use href="#g" x="342" y="201" width="38" height="14" color="#7c5a3a"/><use href="#g" x="385" y="201" width="38" height="14" color="#1f3d8a"/><use href="#g" x="428" y="201" width="38" height="14" color="#8a2f3a"/><use href="#g" x="471" y="201" width="38" height="14" color="#1b1f2b"/><use href="#g" x="514" y="201" width="38" height="14" color="#9a7a45"/><rect x="72" y="216" width="496" height="3" fill="#ffffff"/><rect x="72" y="219" width="496" height="2" fill="#b9c8d8" opacity=".7"/><rect x="72" y="221" width="496" height="7" fill="url(#ledG)"/><use href="#g" x="84" y="241" width="38" height="14" color="#1f3d8a"/><use href="#g" x="127" y="241" width="38" height="14" color="#8a2f3a"/><use href="#g" x="170" y="241" width="38" height="14" color="#1b1f2b"/><use href="#g" x="213" y="241" width="38" height="14" color="#9a7a45"/><use href="#g" x="256" y="241" width="38" height="14" color="#2c2c2c"/><use href="#g" x="299" y="241" width="38" height="14" color="#6b3f22"/><use href="#g" x="342" y="241" width="38" height="14" color="#4a4f5c"/><use href="#g" x="385" y="241" width="38" height="14" color="#7c5a3a"/><use href="#g" x="428" y="241" width="38" height="14" color="#1f3d8a"/><use href="#g" x="471" y="241" width="38" height="14" color="#8a2f3a"/><use href="#g" x="514" y="241" width="38" height="14" color="#1b1f2b"/><rect x="72" y="256" width="496" height="3" fill="#ffffff"/><rect x="72" y="259" width="496" height="2" fill="#b9c8d8" opacity=".7"/><rect x="72" y="261" width="496" height="7" fill="url(#ledG)"/><use href="#g" x="84" y="281" width="38" height="14" color="#7c5a3a"/><use href="#g" x="127" y="281" width="38" height="14" color="#1f3d8a"/><use href="#g" x="170" y="281" width="38" height="14" color="#8a2f3a"/><use href="#g" x="213" y="281" width="38" height="14" color="#1b1f2b"/><use href="#g" x="256" y="281" width="38" height="14" color="#9a7a45"/><use href="#g" x="299" y="281" width="38" height="14" color="#2c2c2c"/><use href="#g" x="342" y="281" width="38" height="14" color="#6b3f22"/><use href="#g" x="385" y="281" width="38" height="14" color="#4a4f5c"/><use href="#g" x="428" y="281" width="38" height="14" color="#7c5a3a"/><use href="#g" x="471" y="281" width="38" height="14" color="#1f3d8a"/><use href="#g" x="514" y="281" width="38" height="14" color="#8a2f3a"/><rect x="72" y="296" width="496" height="3" fill="#ffffff"/><rect x="72" y="299" width="496" height="2" fill="#b9c8d8" opacity=".7"/><rect x="72" y="301" width="496" height="7" fill="url(#ledG)"/>
+<rect x="92" y="333" width="118" height="7" rx="2" fill="#b88d5e"/>
+<use href="#g" x="98" y="320" width="32" height="12" color="#9a7a45"/><use href="#g" x="134" y="320" width="32" height="12" color="#2c2c2c"/><use href="#g" x="170" y="320" width="32" height="12" color="#6b3f22"/>
+<rect x="430" y="333" width="118" height="7" rx="2" fill="#b88d5e"/>
+<use href="#g" x="436" y="320" width="32" height="12" color="#7c5a3a"/><use href="#g" x="472" y="320" width="32" height="12" color="#1f3d8a"/><use href="#g" x="508" y="320" width="32" height="12" color="#8a2f3a"/>
+<rect x="259" y="322" width="4" height="18" fill="#9aa3b2"/>
+<ellipse cx="261" cy="339" rx="11" ry="2.5" fill="#8a93a3"/>
+<circle cx="261" cy="312" r="12" fill="url(#mirrorG)" stroke="#aab3c0" stroke-width="2.5"/>
+<rect x="292" y="304" width="62" height="36" rx="3" fill="#1d2130"/>
+<rect x="295" y="307" width="56" height="30" rx="1.5" fill="url(#screenG)"/>
+<use href="#logo" x="299" y="314" width="48" height="15"/>
+<rect x="366" y="312" width="24" height="28" rx="2" fill="#ffffff" stroke="#d6dbe5"/>
+<rect x="369" y="315" width="18" height="14" fill="#c8d6e8"/>
+<circle cx="378" cy="320" r="3" fill="#7d8aa1"/>
+<rect x="370" y="332" width="16" height="2" fill="#1f2b6b"/>
+<rect x="58" y="340" width="524" height="12" fill="url(#woodG)"/>
+<rect x="58" y="352" width="524" height="66" fill="url(#cabG)"/>
+<path d="M189 352V418M320 352V418M451 352V418M58 385H582" stroke="#10151f" stroke-width="2"/>
+<rect x="110.5" y="367" width="26" height="3" rx="1.5" fill="#6a7390"/><rect x="110.5" y="400" width="26" height="3" rx="1.5" fill="#6a7390"/><rect x="241.5" y="367" width="26" height="3" rx="1.5" fill="#6a7390"/><rect x="241.5" y="400" width="26" height="3" rx="1.5" fill="#6a7390"/><rect x="372.5" y="367" width="26" height="3" rx="1.5" fill="#6a7390"/><rect x="372.5" y="400" width="26" height="3" rx="1.5" fill="#6a7390"/><rect x="503.5" y="367" width="26" height="3" rx="1.5" fill="#6a7390"/><rect x="503.5" y="400" width="26" height="3" rx="1.5" fill="#6a7390"/>
+<rect x="58" y="418" width="524" height="24" fill="url(#woodG)"/>
+<rect x="58" y="418" width="524" height="3" fill="#fff3dc" opacity=".6"/>
+</svg>

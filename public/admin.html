@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Enquiries — ClearView Optics</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: var(--bg); }
+    .admin-top { background: radial-gradient(120% 120% at 50% -20%, #2c3d94, var(--navy-900) 60%, var(--navy-950)); padding: 26px 0 90px; }
+    .admin-top .container { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .admin-top h1 { color: #fff; font-size: 1.6rem; margin-top: 46px; }
+    .admin-top p { color: #b8c4e6; }
+    .admin-wrap { margin-top: -60px; padding-bottom: 80px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 22px; }
+    .kpi { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-sm); }
+    .kpi small { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+    .kpi div { font-family: var(--font-head); font-weight: 800; font-size: 2rem; color: var(--navy-800); }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; }
+    .panel__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+    .panel__head h2 { font-size: 1.15rem; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn--outline { border-color: var(--line); background: #fff; color: var(--ink); }
+    .btn--outline:hover { border-color: var(--blue-400); color: var(--blue-500); }
+    .btn--outline:hover .ic { transform: none; }
+    .search { padding: .6em 1em; border: 1.5px solid var(--line); border-radius: 999px; min-width: 240px; outline: none; background: var(--bg); }
+    .search:focus { border-color: var(--blue-400); background: #fff; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th { text-align: left; font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: var(--bg); padding: 12px 16px; white-space: nowrap; }
+    td { padding: 16px; border-top: 1px solid var(--line); vertical-align: top; }
+    td strong { display: block; }
+    td small { color: var(--muted); }
+    td a { color: var(--blue-500); font-weight: 600; }
+    .msg { max-width: 320px; white-space: pre-wrap; color: var(--text); }
+    .tag { display: inline-block; padding: .3em .7em; border-radius: 999px; background: var(--blue-100); color: var(--navy-700); font-weight: 600; font-size: .78rem; white-space: nowrap; }
+    .empty { padding: 60px 24px; text-align: center; color: var(--muted); }
+    .empty .icon-box { margin: 0 auto 14px; }
+    @media (max-width: 720px) { .kpis { grid-template-columns: 1fr; } .search { min-width: 0; width: 100%; } }
+  </style>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fcdf6"/></linearGradient>
+      <linearGradient id="sw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe6fb"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+      <radialGradient id="iris" cx="0.42" cy="0.38" r="0.7"><stop offset="0" stop-color="#d4ecff"/><stop offset="0.45" stop-color="#5aa9ec"/><stop offset="1" stop-color="#1d4f9c"/></radialGradient>
+    </defs>
+    <symbol id="mark" viewBox="0 0 124 68">
+      <path d="M4 36 C 28 6, 92 2, 120 28 C 94 16, 40 16, 12 40 Z" fill="url(#sw)"/>
+      <path d="M10 38 C 36 62, 90 62, 116 36 C 90 52, 38 52, 10 38 Z" fill="url(#sw2)"/>
+      <circle cx="62" cy="35" r="15.5" fill="url(#iris)" stroke="#eaf4ff" stroke-width="2.2"/>
+      <circle cx="62" cy="35" r="6.6" fill="#0b1640"/>
+      <circle cx="66.6" cy="30.4" r="2.6" fill="#ffffff"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  </svg>
+
+  <header class="admin-top">
+    <div class="container">
+      <a href="/" class="brand" aria-label="Back to the ClearView Optics website">
+        <svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="brand__text"><span class="brand__name">ClearView</span><span class="brand__sub">OPTICS</span></span>
+      </a>
+      <a href="/" class="btn btn--ghost btn--sm"><svg class="ic"><use href="#i-arrow"/></svg>Back to website</a>
+    </div>
+    <div class="container" style="display:block">
+      <h1>Partnership enquiries</h1>
+      <p>Hospital enquiries submitted from the website's contact form. Private page for the ClearView team.</p>
+    </div>
+  </header>
+
+  <main class="container admin-wrap">
+    <div class="kpis">
+      <div class="kpi"><small>Total enquiries</small><div id="kTotal">0</div></div>
+      <div class="kpi"><small>This month</small><div id="kMonth">0</div></div>
+      <div class="kpi"><small>Premium model interest</small><div id="kPremium">0</div></div>
+    </div>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>All enquiries</h2>
+        <div class="actions">
+          <input class="search" id="search" type="search" placeholder="Search hospital, name, city…" aria-label="Search enquiries">
+          <button class="btn btn--outline btn--sm" id="refresh"><svg class="ic"><use href="#i-refresh"/></svg>Refresh</button>
+          <button class="btn btn--primary btn--sm" id="export"><svg class="ic"><use href="#i-download"/></svg>Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Received</th><th>Hospital</th><th>Contact</th><th>City</th><th>Preferred setup</th><th>Message</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" hidden>
+        <span class="icon-box icon-box--light"><svg class="ic"><use href="#i-inbox"/></svg></span>
+        <p id="emptyText">No enquiries yet. They will appear here as soon as a hospital submits the form.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    const rows = document.getElementById('rows');
+    const empty = document.getElementById('empty');
+    const emptyText = document.getElementById('emptyText');
+    const search = document.getElementById('search');
+    let all = [];
+
+    const el = (tag, props = {}, children = []) => {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...children);
+      return node;
+    };
+    const fmtDate = iso => new Date(iso).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const list = q ? all.filter(e => [e.hospital, e.name, e.city, e.phone, e.email, e.message].join(' ').toLowerCase().includes(q)) : all;
+      rows.replaceChildren(...list.map(e => {
+        const contact = [el('strong', { textContent: e.name }), el('a', { href: 'tel:' + e.phone.replace(/[^\d+]/g, ''), textContent: e.phone })];
+        if (e.email) contact.push(el('br'), el('a', { href: 'mailto:' + e.email, textContent: e.email }));
+        return el('tr', {}, [
+          el('td', {}, [el('small', { textContent: fmtDate(e.createdAt) })]),
+          el('td', {}, [el('strong', { textContent: e.hospital })]),
+          el('td', {}, contact),
+          el('td', { textContent: e.city || '—' }),
+          el('td', {}, [el('span', { className: 'tag', textContent: e.model })]),
+          el('td', {}, [el('div', { className: 'msg', textContent: e.message || '—' })]),
+        ]);
+      }));
+      empty.hidden = list.length > 0;
+      if (!list.length) emptyText.textContent = all.length ? 'No enquiries match your search.' : 'No enquiries yet. They will appear here as soon as a hospital submits the form.';
+    }
+
+    async function load() {
+      try {
+        const res = await fetch('/api/enquiries', { cache: 'no-store' });
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || 'Failed to load');
+        all = json.enquiries;
+        const now = new Date();
+        document.getElementById('kTotal').textContent = all.length;
+        document.getElementById('kMonth').textContent = all.filter(e => { const d = new Date(e.createdAt); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); }).length;
+        document.getElementById('kPremium').textContent = all.filter(e => e.model.startsWith('Premium')).length;
+        render();
+      } catch (err) {
+        all = [];
+        render();
+        emptyText.textContent = 'Could not load enquiries: ' + err.message;
+      }
+    }
+
+    function exportCsv() {
+      const cols = ['createdAt', 'hospital', 'name', 'phone', 'email', 'city', 'model', 'message'];
+      // Prefix risky leading characters so spreadsheets don't treat cells as formulas.
+      const cell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+      const csv = [cols.join(','), ...all.map(e => cols.map(c => cell(e[c])).join(','))].join('\r\n');
+      const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+      const a = el('a', { href: url, download: `clearview-enquiries-${new Date().toISOString().slice(0, 10)}.csv` });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    search.addEventListener('input', render);
+    document.getElementById('refresh').addEventListener('click', load);
+    document.getElementById('export').addEventListener('click', exportCsv);
+    load();
+  })();
+  </script>
+</body>
+</html>

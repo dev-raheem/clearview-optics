@@ -1,0 +1,19 @@
+{
+  "name": "clearview-optics",
+  "version": "1.0.0",
+  "description": "ClearView Optics: In-Hospital Optical Services Partnership website",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "cf:dev": "wrangler d1 migrations apply clearview-enquiries --local && wrangler dev",
+    "deploy": "wrangler d1 migrations apply clearview-enquiries --remote && wrangler deploy"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

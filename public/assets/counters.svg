@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 64 640 376" role="img" aria-label="ClearView Optics compact billing counter and frame showcase">
+<defs>
+  <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fcdf6"/></linearGradient>
+  <linearGradient id="sw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe6fb"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  <radialGradient id="iris" cx="0.42" cy="0.38" r="0.7"><stop offset="0" stop-color="#d4ecff"/><stop offset="0.45" stop-color="#5aa9ec"/><stop offset="1" stop-color="#1d4f9c"/></radialGradient>
+  <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f6"/><stop offset="1" stop-color="#dde3ec"/></linearGradient>
+  <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3d9e3"/><stop offset="1" stop-color="#e9edf3"/></linearGradient>
+  <linearGradient id="woodG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0bf95"/><stop offset="1" stop-color="#c39a69"/></linearGradient>
+  <linearGradient id="navyBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22306f"/><stop offset="1" stop-color="#111a48"/></linearGradient>
+  <linearGradient id="screenG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3a86"/><stop offset="1" stop-color="#121a4a"/></linearGradient>
+  <linearGradient id="bagG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26357a"/><stop offset="1" stop-color="#121a4a"/></linearGradient>
+  <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e8" stop-opacity=".95"/><stop offset="1" stop-color="#dfe9f4" stop-opacity=".9"/></linearGradient>
+  <radialGradient id="mirrorG" cx="0.35" cy="0.35" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8c4d4"/></radialGradient>
+  
+  <g id="markG">
+    <path d="M4 36 C 28 6, 92 2, 120 28 C 94 16, 40 16, 12 40 Z" fill="url(#sw)"/>
+    <path d="M10 38 C 36 62, 90 62, 116 36 C 90 52, 38 52, 10 38 Z" fill="url(#sw2)"/>
+    <circle cx="62" cy="35" r="15.5" fill="url(#iris)" stroke="#eaf4ff" stroke-width="2.2"/>
+    <circle cx="62" cy="35" r="6.6" fill="#0b1640"/>
+    <circle cx="66.6" cy="30.4" r="2.6" fill="#ffffff"/>
+  </g>
+  <symbol id="logo" viewBox="0 0 352 110">
+    <use href="#markG" transform="translate(0,22) scale(0.8)"/>
+    <text x="108" y="62" font-family="Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="50" fill="#ffffff" textLength="240" lengthAdjust="spacingAndGlyphs">ClearView</text>
+    <line x1="112" y1="80" x2="160" y2="80" stroke="#8cc8f7" stroke-width="2.5"/>
+    <text x="168" y="87" font-family="Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="20" fill="#8cc8f7" textLength="120" lengthAdjust="spacingAndGlyphs">OPTICS</text>
+    <line x1="296" y1="80" x2="348" y2="80" stroke="#8cc8f7" stroke-width="2.5"/>
+    <text x="110" y="106" font-family="Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="500" font-size="16" fill="#d6e6fa" textLength="236" lengthAdjust="spacingAndGlyphs">Your Vision, Our Priority</text>
+  </symbol>
+  <symbol id="g" viewBox="0 0 44 16">
+    <g fill="#cfe6ff" opacity=".45">
+      <path d="M3.6 5h14l-.7 4.6c-.3 2-1.9 3.4-3.9 3.4H8.6c-2 0-3.6-1.4-3.9-3.3z"/>
+      <path d="M40.4 5h-14l.7 4.6c.3 2 1.9 3.4 3.9 3.4h4.3c2 0 3.6-1.4 3.9-3.3z"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 4h14.5c.8 0 1.3.6 1.2 1.4l-.6 4.2C17.8 12.2 15.8 14 13.2 14H8.4C5.9 14 3.9 12.3 3.5 9.9L2.7 5.2C2.6 4.5 2.9 4 3 4z"/>
+      <path d="M41 4H26.5c-.8 0-1.3.6-1.2 1.4l.6 4.2c.3 2.6 2.3 4.4 4.9 4.4h4.8c2.5 0 4.5-1.7 4.9-4.1l.8-4.7c.1-.7-.2-1.2-.3-1.2z"/>
+      <path d="M18.6 6c2.2-1.6 4.6-1.6 6.8 0"/>
+      <path d="M2.8 4.5 1 3.6M41.2 4.5 43 3.6"/>
+    </g>
+  </symbol>
+</defs>
+<rect width="640" height="440" fill="url(#wallG)"/>
+<rect y="372" width="640" height="68" fill="url(#floorG)"/>
+<ellipse cx="190" cy="374" rx="150" ry="7" fill="#000" opacity=".16"/>
+<ellipse cx="490" cy="374" rx="130" ry="7" fill="#000" opacity=".16"/>
+
+<!-- billing counter -->
+<rect x="52" y="190" width="276" height="164" fill="url(#navyBody)"/>
+<rect x="52" y="190" width="12" height="164" fill="#000" opacity=".18"/>
+<use href="#logo" x="84" y="232" width="224" height="70"/>
+<rect x="44" y="176" width="292" height="14" rx="2" fill="url(#woodG)"/>
+<rect x="58" y="354" width="264" height="18" fill="url(#woodG)"/>
+<rect x="185" y="158" width="10" height="18" fill="#2b2f3a"/>
+<rect x="166" y="171" width="48" height="5" rx="2" fill="#2b2f3a"/>
+<rect x="136" y="90" width="108" height="72" rx="5" fill="#1d2130"/>
+<rect x="141" y="95" width="98" height="62" rx="2" fill="url(#screenG)"/>
+<use href="#logo" x="148" y="112" width="84" height="26"/>
+<rect x="66" y="126" width="44" height="50" rx="3" fill="#ffffff" stroke="#d6dbe5"/>
+<rect x="76" y="136" width="4" height="4" fill="#111a48"/><rect x="80" y="136" width="4" height="4" fill="#111a48"/><rect x="84" y="136" width="4" height="4" fill="#111a48"/><rect x="92" y="136" width="4" height="4" fill="#111a48"/><rect x="96" y="136" width="4" height="4" fill="#111a48"/><rect x="100" y="136" width="4" height="4" fill="#111a48"/><rect x="76" y="140" width="4" height="4" fill="#111a48"/><rect x="84" y="140" width="4" height="4" fill="#111a48"/><rect x="92" y="140" width="4" height="4" fill="#111a48"/><rect x="100" y="140" width="4" height="4" fill="#111a48"/><rect x="76" y="144" width="4" height="4" fill="#111a48"/><rect x="80" y="144" width="4" height="4" fill="#111a48"/><rect x="84" y="144" width="4" height="4" fill="#111a48"/><rect x="92" y="144" width="4" height="4" fill="#111a48"/><rect x="96" y="144" width="4" height="4" fill="#111a48"/><rect x="100" y="144" width="4" height="4" fill="#111a48"/><rect x="88" y="148" width="4" height="4" fill="#111a48"/><rect x="76" y="152" width="4" height="4" fill="#111a48"/><rect x="80" y="152" width="4" height="4" fill="#111a48"/><rect x="88" y="152" width="4" height="4" fill="#111a48"/><rect x="96" y="152" width="4" height="4" fill="#111a48"/><rect x="100" y="152" width="4" height="4" fill="#111a48"/><rect x="80" y="156" width="4" height="4" fill="#111a48"/><rect x="84" y="156" width="4" height="4" fill="#111a48"/><rect x="92" y="156" width="4" height="4" fill="#111a48"/><rect x="96" y="156" width="4" height="4" fill="#111a48"/><rect x="76" y="160" width="4" height="4" fill="#111a48"/><rect x="84" y="160" width="4" height="4" fill="#111a48"/><rect x="88" y="160" width="4" height="4" fill="#111a48"/><rect x="92" y="160" width="4" height="4" fill="#111a48"/><rect x="100" y="160" width="4" height="4" fill="#111a48"/>
+<rect x="74" y="166" width="28" height="3" rx="1.5" fill="#5aa9ec"/>
+<rect x="78" y="174" width="20" height="3" fill="#b7bfcc"/>
+
+<!-- frame showcase -->
+<rect x="370" y="222" width="240" height="132" fill="url(#navyBody)"/>
+<rect x="598" y="222" width="12" height="132" fill="#000" opacity=".18"/>
+<use href="#logo" x="392" y="254" width="196" height="61"/>
+<rect x="370" y="158" width="240" height="52" fill="url(#glassG)" stroke="#c7d7e6"/>
+<use href="#g" x="382" y="166" width="32" height="12" color="#1f3d8a"/><use href="#g" x="419" y="166" width="32" height="12" color="#8a2f3a"/><use href="#g" x="456" y="166" width="32" height="12" color="#1b1f2b"/><use href="#g" x="493" y="166" width="32" height="12" color="#9a7a45"/><use href="#g" x="530" y="166" width="32" height="12" color="#2c2c2c"/><use href="#g" x="567" y="166" width="32" height="12" color="#6b3f22"/>
+<use href="#g" x="382" y="186" width="32" height="12" color="#6b3f22"/><use href="#g" x="419" y="186" width="32" height="12" color="#4a4f5c"/><use href="#g" x="456" y="186" width="32" height="12" color="#7c5a3a"/><use href="#g" x="493" y="186" width="32" height="12" color="#1f3d8a"/><use href="#g" x="530" y="186" width="32" height="12" color="#8a2f3a"/><use href="#g" x="567" y="186" width="32" height="12" color="#1b1f2b"/>
+<path d="M384 158 L416 158 L384 202 Z" fill="#ffffff" opacity=".45"/>
+<rect x="364" y="150" width="252" height="8" fill="url(#woodG)"/>
+<rect x="364" y="210" width="252" height="12" fill="url(#woodG)"/>
+<rect x="376" y="354" width="228" height="18" fill="url(#woodG)"/>
+<rect x="418" y="126" width="4" height="24" fill="#9aa3b2"/>
+<ellipse cx="420" cy="149" rx="12" ry="3" fill="#8a93a3"/>
+<circle cx="420" cy="116" r="16" fill="url(#mirrorG)" stroke="#aab3c0" stroke-width="3"/>
+<rect x="556" y="112" width="32" height="38" rx="2" fill="#ffffff" stroke="#d6dbe5"/>
+<rect x="560" y="116" width="24" height="20" fill="#c8d6e8"/>
+<circle cx="572" cy="124" r="4" fill="#7d8aa1"/>
+<path d="M564 136c2-6 14-6 16 0z" fill="#7d8aa1"/>
+<rect x="562" y="141" width="20" height="3" fill="#1f2b6b"/>
+
+<!-- branded bag & case -->
+<ellipse cx="136" cy="404" rx="52" ry="5" fill="#000" opacity=".18"/>
+<path d="M114 304 C 114 268, 158 268, 158 304" fill="none" stroke="#e8edf5" stroke-width="3.5"/>
+<path d="M90 300 H182 L186 404 H86 Z" fill="url(#bagG)"/>
+<path d="M182 300 L196 308 L198 398 L186 404 Z" fill="#0c1336"/>
+<use href="#markG" transform="translate(112,318) scale(0.4)"/>
+<text x="136" y="362" text-anchor="middle" font-family="Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="15" fill="#ffffff">ClearView</text>
+<text x="136" y="377" text-anchor="middle" font-family="Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="8" letter-spacing="2" fill="#8cc8f7">OPTICS</text>
+<ellipse cx="252" cy="408" rx="46" ry="4" fill="#000" opacity=".18"/>
+<rect x="208" y="382" width="88" height="25" rx="12.5" fill="url(#bagG)"/>
+<rect x="214" y="385" width="76" height="5" rx="2.5" fill="#ffffff" opacity=".12"/>
+<use href="#markG" transform="translate(218,388) scale(0.16)"/>
+<text x="242" y="399" font-family="Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="10" fill="#ffffff">ClearView</text>
+</svg>
